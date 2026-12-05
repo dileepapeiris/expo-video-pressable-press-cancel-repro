@@ -16,19 +16,19 @@ shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 counters() { ui counters | tee -a "$OUT/log.txt"; }
 press_all() {
   local dx=$1 ms=$2
-  for c in A B C D E; do
-    read -r x y < <(ui center "target $c")
-    if [ "$ms" = tap ]; then adb shell input tap "$x" "$y"; else adb shell input swipe "$x" "$y" $((x + dx)) $((y + dx)) "$ms"; fi
-    sleep 1.2
-  done
+  while read -r c x y; do
+    if [ "$ms" = tap ]; then adb shell input tap "$x" "$y" < /dev/null; else adb shell input swipe "$x" "$y" $((x + dx)) $((y + dx)) "$ms" < /dev/null; fi
+    sleep 1
+  done <<< "$CENTERS"
 }
 
 say "device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
 say "expo-video $(node -p "require('./node_modules/expo-video/package.json').version"), expo $(node -p "require('./node_modules/expo/package.json').version"), react-native $(node -p "require('./node_modules/react-native/package.json').version")"
 adb shell am force-stop $PKG
 adb shell am start -n $PKG/.MainActivity > /dev/null
-for _ in $(seq 1 40); do ui center 'target E' > /dev/null 2>&1 && break; sleep 1; done
+for _ in $(seq 1 40); do ui center 'target G' > /dev/null 2>&1 && break; sleep 1; done
 sleep 3
+CENTERS=$(ui centers)
 shot 01-launch; say "== at launch =="; counters
 
 press_all 0 tap; shot 02-after-instant-taps
