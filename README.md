@@ -66,7 +66,11 @@ After all four rounds the `press` counter of A, B and C is still 1 (the instant 
 | [run/log.txt](media/run/log.txt) | the counters after every round |
 | [run.mp4](media/run.mp4) | screen recording of the whole run |
 | [run.gif](media/run.gif) | the four press rounds as a GIF |
-| [results.txt](media/results.txt), [versions.txt](media/versions.txt) | results table and environment |
+| [before-vs-after-100ms-presses.png](media/before-vs-after-100ms-presses.png) | after the 100 ms presses, stock expo-video (left) and with the fix (right) |
+| [before-vs-after-3px-moves.png](media/before-vs-after-3px-moves.png) | the same after the final round |
+| [before/](media/before/), [after/](media/after/) | screenshots and counters of the two runs in the [Fix](#fix) section |
+| [before.mp4](media/before.mp4), [after.mp4](media/after.mp4), [before.gif](media/before.gif), [after.gif](media/after.gif) | recordings of those runs |
+| [results.txt](media/results.txt), [versions.txt](media/versions.txt) | results tables and environment |
 
 ![After the instant taps every box counts a press; after the 100 ms presses the VideoView boxes count a touchCancel instead](media/instant-tap-vs-100ms-press.png)
 
