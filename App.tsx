@@ -1,5 +1,32 @@
 import { StatusBar } from 'expo-status-bar';
-import { ScrollView, StyleSheet, Text } from 'react-native';
+import { type ReactNode, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+type Counts = Record<'pressIn' | 'press' | 'pressOut', number>;
+const zero: Counts = { pressIn: 0, press: 0, pressOut: 0 };
+
+function Case({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  const [counts, setCounts] = useState<Counts>(zero);
+  const bump = (key: keyof Counts) => () => setCounts(c => ({ ...c, [key]: c[key] + 1 }));
+  return (
+    <View style={styles.caseBlock}>
+      <Text style={styles.caseTitle}>
+        {id}. {title}
+      </Text>
+      <Pressable
+        accessibilityLabel={`target ${id}`}
+        style={styles.target}
+        onPressIn={bump('pressIn')}
+        onPress={bump('press')}
+        onPressOut={bump('pressOut')}>
+        {children}
+      </Pressable>
+      <Text style={styles.counts}>
+        pressIn {counts.pressIn} · press {counts.press} · pressOut {counts.pressOut}
+      </Text>
+    </View>
+  );
+}
 
 export default function App() {
   return (
@@ -13,4 +40,8 @@ export default function App() {
 const styles = StyleSheet.create({
   page: { backgroundColor: '#fff', padding: 16, paddingTop: 40, gap: 8 },
   title: { color: '#111', fontSize: 18, fontWeight: '700' },
+  caseBlock: { gap: 2 },
+  caseTitle: { color: '#111', fontSize: 13, fontWeight: '600' },
+  target: { width: 240, height: 84, borderWidth: 2, borderColor: '#f59e0b', borderStyle: 'dashed' },
+  counts: { color: '#b45309', fontFamily: 'monospace', fontSize: 11, lineHeight: 15 },
 });
