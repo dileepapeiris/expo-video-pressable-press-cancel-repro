@@ -45,7 +45,7 @@ Each `VideoView` has its own looping, muted player.
 
 ## Results
 
-One press per box per round, counters are cumulative ([media/run/log.txt](media/run/log.txt), [media/results.txt](media/results.txt)).
+One press per box per round, counters are cumulative ([media/run/log.txt](media/run/log.txt), [media/results.txt](media/results.txt)). This first run had cases A to E only.
 
 | Round | A: controls off | B: controls on | C: pointerEvents none | D: plain View | E: box-only Pressable |
 | --- | --- | --- | --- | --- | --- |
