@@ -23,7 +23,7 @@ npm install
 npx expo run:android
 ```
 
-A development build is required. On the screen, press each dashed box with a finger: the counters under the `VideoView` boxes show `pressIn` and `touchCancel` going up and `press` staying, while the plain `View` box counts a `press` every time.
+A development build is required. `package.json` makes expo-video build from source (`expo.autolinking.android.buildFromSource`), so a change in `node_modules/expo-video/android` takes effect on the next `npx expo run:android`; SDK 58 would use the precompiled artifact otherwise. On the screen, press each dashed box with a finger: the counters under the `VideoView` boxes show `pressIn` and `touchCancel` going up and `press` staying, while the plain `View` box counts a `press` every time.
 
 `tools/press.sh <name>` does it on the attached emulator: one instant `adb shell input tap` on every box, then one 100 ms press (`input swipe x y x y 100`), one 400 ms press and one 150 ms press that moves 3 px, with a screenshot after each round in `media/<name>/` and the counters in `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
 
