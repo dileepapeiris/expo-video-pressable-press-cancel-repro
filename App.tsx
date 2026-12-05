@@ -1,6 +1,9 @@
+import { useVideoPlayer, VideoView } from 'expo-video';
 import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+const SOURCE = 'https://storage.googleapis.com/exoplayer-test-media-0/BigBuckBunny_320x180.mp4';
 
 type Counts = Record<'pressIn' | 'press' | 'pressOut' | 'touchStart' | 'touchEnd' | 'touchCancel', number>;
 const zero: Counts = { pressIn: 0, press: 0, pressOut: 0, touchStart: 0, touchEnd: 0, touchCancel: 0 };
@@ -31,6 +34,14 @@ function Case({ id, title, children }: { id: string; title: string; children: Re
       </Text>
     </View>
   );
+}
+
+function usePlayingVideo() {
+  return useVideoPlayer(SOURCE, p => {
+    p.loop = true;
+    p.muted = true;
+    p.play();
+  });
 }
 
 export default function App() {
