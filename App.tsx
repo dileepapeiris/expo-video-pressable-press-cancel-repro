@@ -47,6 +47,7 @@ function usePlayingVideo() {
 export default function App() {
   const playerA = usePlayingVideo();
   const playerB = usePlayingVideo();
+  const playerC = usePlayingVideo();
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <StatusBar style="dark" />
@@ -56,6 +57,9 @@ export default function App() {
       </Case>
       <Case id="B" title="VideoView, nativeControls={true}">
         <VideoView style={styles.fill} player={playerB} nativeControls />
+      </Case>
+      <Case id="C" title='VideoView, nativeControls={false}, pointerEvents="none"'>
+        <VideoView style={styles.fill} player={playerC} nativeControls={false} pointerEvents="none" />
       </Case>
     </ScrollView>
   );
