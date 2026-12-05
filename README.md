@@ -68,3 +68,9 @@ After all four rounds the `press` counter of A, B and C is still 1 (the instant 
 
 ![After the instant taps every box counts a press; after the 100 ms presses the VideoView boxes count a touchCancel instead](media/instant-tap-vs-100ms-press.png)
 
+## Recording
+
+Instant taps, 100 ms presses, 400 ms presses, then presses that move 3 px, each on A to E in turn:
+
+<img src="media/run.gif" width="300" alt="The four press rounds on the Android 17 emulator" />
+
