@@ -1,0 +1,6 @@
+expo/expo#54940 reproduction, 12/05/26
+
+Emulator: Medium_Phone_API_37.0 (sdk_gphone64_arm64), Android 17 (API 37), 1080x2400 at 420 dpi
+expo 58.1.1, expo-video 58.0.14, react 19.3.0, react-native 0.88.1 (new architecture, Hermes)
+App: create-expo-app blank-typescript template, `npx expo run:android` debug build with Metro on port 8083
+Host: macOS, node v26.13.1, npm, OpenJDK 17.0.20.1
