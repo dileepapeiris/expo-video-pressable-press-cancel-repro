@@ -29,7 +29,7 @@ A development build is required. `package.json` makes expo-video build from sour
 
 ## What the screen shows
 
-Four `Pressable`s of the same size, each with `onPressIn`, `onPress`, `onPressOut`, `onTouchStart`, `onTouchEnd` and `onTouchCancel` counters printed under it:
+Five `Pressable`s of the same size, each with `onPressIn`, `onPress`, `onPressOut`, `onTouchStart`, `onTouchEnd` and `onTouchCancel` counters printed under it, then two `VideoView`s with their own touch counters and no `Pressable`:
 
 | Case | Child of the `Pressable` |
 | --- | --- |
@@ -38,6 +38,8 @@ Four `Pressable`s of the same size, each with `onPressIn`, `onPress`, `onPressOu
 | C | `VideoView` with `nativeControls={false}` and `pointerEvents="none"` |
 | D | a plain `View`, the control |
 | E | `VideoView` with `nativeControls={false}` inside a `Pressable` with `pointerEvents="box-only"`, the workaround |
+| F | no `Pressable`: `VideoView` with `nativeControls={false}` and its own `onTouchStart`, `onTouchEnd`, `onTouchCancel` (the case of [expo/expo#34630](https://github.com/expo/expo/issues/34630)) |
+| G | no `Pressable`: the same with `nativeControls={true}` |
 
 Each `VideoView` has its own looping, muted player.
 
