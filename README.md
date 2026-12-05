@@ -74,3 +74,7 @@ Instant taps, 100 ms presses, 400 ms presses, then presses that move 3 px, each 
 
 <img src="media/run.gif" width="300" alt="The four press rounds on the Android 17 emulator" />
 
+## Likely cause
+
+[`VideoView.kt`](https://github.com/expo/expo/blob/main/packages/expo-video/android/src/main/java/expo/modules/video/VideoView.kt) sends every `MotionEvent` it receives to JavaScript a second time, through `reactNativeEventDispatcher.dispatchMotionEvent`: from `onTouchEvent` when the native controls are off, and from `onInterceptTouchEvent` when they are on. React Native's root view already sends the same touch to JavaScript, so a press on a `VideoView` reaches the responder system as two touch streams for one finger. A tap whose down and up land in one frame survives that; a press that lasts long enough to carry a move event ends with the `Pressable` losing the responder. It happens with the native controls on and off, since both paths re-dispatch, and `pointerEvents="none"` on the `VideoView` does not stop the native view from receiving the touch.
+
