@@ -4,3 +4,4 @@ Emulator: Medium_Phone_API_37.0 (sdk_gphone64_arm64), Android 17 (API 37), 1080x
 expo 58.1.1, expo-video 58.0.14, react 19.3.0, react-native 0.88.1 (new architecture, Hermes)
 App: create-expo-app blank-typescript template, `npx expo run:android` debug build with Metro on port 8083
 Host: macOS, node v26.13.1, npm, OpenJDK 17.0.20.1
+Before/after runs: expo-video 58.0.14 built from source (package.json expo.autolinking.android.buildFromSource), stock and with the fix from expo/expo#54989
