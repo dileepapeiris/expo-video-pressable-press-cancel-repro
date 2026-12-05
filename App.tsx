@@ -115,6 +115,16 @@ export default function App() {
       <Case id="E" title='VideoView, nativeControls={false}, Pressable pointerEvents="box-only"' boxOnly>
         <VideoView style={styles.fill} player={playerE} nativeControls={false} />
       </Case>
+      <VideoCase
+        id="F"
+        title="VideoView with its own onTouch handlers, nativeControls={false}"
+        nativeControls={false}
+      />
+      <VideoCase
+        id="G"
+        title="VideoView with its own onTouch handlers, nativeControls={true}"
+        nativeControls
+      />
     </ScrollView>
   );
 }
