@@ -14,3 +14,12 @@ say() { echo "$*" | tee -a "$OUT/log.txt"; }
 ui() { python3 -I tools/ui.py "$@"; }
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 counters() { ui counters | tee -a "$OUT/log.txt"; }
+press_all() {
+  local dx=$1 ms=$2
+  for c in A B C D E; do
+    read -r x y < <(ui center "target $c")
+    if [ "$ms" = tap ]; then adb shell input tap "$x" "$y"; else adb shell input swipe "$x" "$y" $((x + dx)) $((y + dx)) "$ms"; fi
+    sleep 1.2
+  done
+}
+
