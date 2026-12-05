@@ -54,3 +54,17 @@ One press per box per round, counters are cumulative ([media/run/log.txt](media/
 
 After all four rounds the `press` counter of A, B and C is still 1 (the instant tap), while D and E are at 4. The 100 ms press on B also shows the native controller for a moment, so the `PlayerView` under the `Pressable` did receive the touch.
 
+## Media
+
+| File | What it is |
+| --- | --- |
+| [instant-tap-vs-100ms-press.png](media/instant-tap-vs-100ms-press.png) | the counters after the instant taps (left) and after the 100 ms presses (right) |
+| [all-rounds.png](media/all-rounds.png) | launch and the four rounds side by side |
+| [run/01-launch.png](media/run/01-launch.png) … [run/05-after-3px-moves.png](media/run/05-after-3px-moves.png) | one screenshot per round |
+| [run/log.txt](media/run/log.txt) | the counters after every round |
+| [run.mp4](media/run.mp4) | screen recording of the whole run |
+| [run.gif](media/run.gif) | the four press rounds as a GIF |
+| [results.txt](media/results.txt), [versions.txt](media/versions.txt) | results table and environment |
+
+![After the instant taps every box counts a press; after the 100 ms presses the VideoView boxes count a touchCancel instead](media/instant-tap-vs-100ms-press.png)
+
