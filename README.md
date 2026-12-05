@@ -2,7 +2,7 @@
 
 Reproduction for [expo/expo#54940](https://github.com/expo/expo/issues/54940): on Android, a `Pressable` that wraps a `VideoView` gets `onPressIn` and then `onTouchCancel` instead of `onPress`. Only a tap whose down and up arrive in the same frame gets through, so the bug shows with a finger and with `adb shell input swipe x y x y 100`, and hides behind `adb shell input tap`.
 
-Reproduced on 12/05/26 on an Android 17 emulator with expo 58.1.1 and expo-video 58.0.14. The screen, the cases and the scripts are independent of the issue's reproducer, and the results cover `nativeControls` on and off, a `VideoView` with `pointerEvents="none"` and a working workaround.
+Reproduced on 12/05/26 on an Android 17 emulator with expo 58.1.1 and expo-video 58.0.14. The screen, the cases and the scripts are independent of the issue's reproducer, and the results cover `nativeControls` on and off, a `VideoView` with `pointerEvents="none"` and a working workaround. A fix is proposed in [expo/expo#54989](https://github.com/expo/expo/pull/54989); the [Fix](#fix) section has the before and after runs.
 
 ## Versions
 
@@ -74,10 +74,6 @@ Instant taps, 100 ms presses, 400 ms presses, then presses that move 3 px, each 
 
 <img src="media/run.gif" width="300" alt="The four press rounds on the Android 17 emulator" />
 
-## Likely cause
-
-[`VideoView.kt`](https://github.com/expo/expo/blob/main/packages/expo-video/android/src/main/java/expo/modules/video/VideoView.kt) sends every `MotionEvent` it receives to JavaScript a second time, through `reactNativeEventDispatcher.dispatchMotionEvent`: from `onTouchEvent` when the native controls are off, and from `onInterceptTouchEvent` when they are on. React Native's root view already sends the same touch to JavaScript, so a press on a `VideoView` reaches the responder system as two touch streams for one finger. A tap whose down and up land in one frame survives that; a press that lasts long enough to carry a move event ends with the `Pressable` losing the responder. It happens with the native controls on and off, since both paths re-dispatch, and `pointerEvents="none"` on the `VideoView` does not stop the native view from receiving the touch.
-
 ## Workaround
 
 `pointerEvents="box-only"` on the `Pressable` (case E): the `Pressable` then takes the touch itself and never hands it to the `VideoView`, and `onPress` fires on every press. Two things that do not help: `pointerEvents="none"` on the `VideoView` (case C), and a transparent `View` with `StyleSheet.absoluteFill` laid over the `VideoView` inside the `Pressable`, which was cancelled the same way as A in an earlier run (the touch falls through to the native view).
@@ -86,3 +82,7 @@ Instant taps, 100 ms presses, 400 ms presses, then presses that move 3 px, each 
 
 - The counters are also exposed as `accessibilityLabel`s so `tools/ui.py` can read them with `uiautomator dump`.
 - The app asks for the nearby devices permission on first launch; that comes from expo-video's casting support and is unrelated.
+
+## Likely cause
+
+[`VideoView.kt`](https://github.com/expo/expo/blob/main/packages/expo-video/android/src/main/java/expo/modules/video/VideoView.kt) sends every `MotionEvent` it receives to JavaScript a second time, through `reactNativeEventDispatcher.dispatchMotionEvent`: from `onTouchEvent` when the native controls are off, and from `onInterceptTouchEvent` when they are on. React Native's root view already sends the same touch to JavaScript, so a press on a `VideoView` reaches the responder system as two touch streams for one finger. A tap whose down and up land in one frame survives that; a press that lasts long enough to carry a move event ends with the `Pressable` losing the responder. It happens with the native controls on and off, since both paths re-dispatch, and `pointerEvents="none"` on the `VideoView` does not stop the native view from receiving the touch.
