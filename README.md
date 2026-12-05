@@ -41,3 +41,16 @@ Four `Pressable`s of the same size, each with `onPressIn`, `onPress`, `onPressOu
 
 Each `VideoView` has its own looping, muted player.
 
+## Results
+
+One press per box per round, counters are cumulative ([media/run/log.txt](media/run/log.txt), [media/results.txt](media/results.txt)).
+
+| Round | A: controls off | B: controls on | C: pointerEvents none | D: plain View | E: box-only Pressable |
+| --- | --- | --- | --- | --- | --- |
+| instant tap | press ✅ | press ✅ | press ✅ | press ✅ | press ✅ |
+| 100 ms press | **touchCancel, no press** | **touchCancel, no press** | **touchCancel, no press** | press ✅ | press ✅ |
+| 400 ms press | **touchCancel, no press** | **touchCancel, no press** | **touchCancel, no press** | press ✅ | press ✅ |
+| 150 ms press moving 3 px | **touchCancel, no press** | **touchCancel, no press** | **touchCancel, no press** | press ✅ | press ✅ |
+
+After all four rounds the `press` counter of A, B and C is still 1 (the instant tap), while D and E are at 4. The 100 ms press on B also shows the native controller for a moment, so the `PlayerView` under the `Pressable` did receive the touch.
+
