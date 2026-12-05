@@ -27,3 +27,17 @@ A development build is required. On the screen, press each dashed box with a fin
 
 `tools/press.sh <name>` does it on the attached emulator: one instant `adb shell input tap` on every box, then one 100 ms press (`input swipe x y x y 100`), one 400 ms press and one 150 ms press that moves 3 px, with a screenshot after each round in `media/<name>/` and the counters in `media/<name>/log.txt`. `tools/record.sh <name>` records the screen while it runs.
 
+## What the screen shows
+
+Four `Pressable`s of the same size, each with `onPressIn`, `onPress`, `onPressOut`, `onTouchStart`, `onTouchEnd` and `onTouchCancel` counters printed under it:
+
+| Case | Child of the `Pressable` |
+| --- | --- |
+| A | `VideoView` with `nativeControls={false}`, the issue's case |
+| B | `VideoView` with `nativeControls={true}` |
+| C | `VideoView` with `nativeControls={false}` and `pointerEvents="none"` |
+| D | a plain `View`, the control |
+| E | `VideoView` with `nativeControls={false}` inside a `Pressable` with `pointerEvents="box-only"`, the workaround |
+
+Each `VideoView` has its own looping, muted player.
+
