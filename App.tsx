@@ -2,8 +2,8 @@ import { StatusBar } from 'expo-status-bar';
 import { type ReactNode, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-type Counts = Record<'pressIn' | 'press' | 'pressOut', number>;
-const zero: Counts = { pressIn: 0, press: 0, pressOut: 0 };
+type Counts = Record<'pressIn' | 'press' | 'pressOut' | 'touchStart' | 'touchEnd' | 'touchCancel', number>;
+const zero: Counts = { pressIn: 0, press: 0, pressOut: 0, touchStart: 0, touchEnd: 0, touchCancel: 0 };
 
 function Case({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   const [counts, setCounts] = useState<Counts>(zero);
@@ -18,11 +18,15 @@ function Case({ id, title, children }: { id: string; title: string; children: Re
         style={styles.target}
         onPressIn={bump('pressIn')}
         onPress={bump('press')}
-        onPressOut={bump('pressOut')}>
+        onPressOut={bump('pressOut')}
+        onTouchStart={bump('touchStart')}
+        onTouchEnd={bump('touchEnd')}
+        onTouchCancel={bump('touchCancel')}>
         {children}
       </Pressable>
       <Text style={styles.counts}>
         pressIn {counts.pressIn} · press {counts.press} · pressOut {counts.pressOut}
+        {'\n'}touchStart {counts.touchStart} · touchEnd {counts.touchEnd} · touchCancel {counts.touchCancel}
       </Text>
     </View>
   );
