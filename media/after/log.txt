@@ -1,0 +1,42 @@
+device: sdk_gphone64_arm64, Android 17 (API 37)
+expo-video 58.0.14, expo 58.1.1, react-native 0.88.1
+== at launch ==
+  A: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  B: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  C: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  D: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  E: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  F: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+  G: pressIn 0 press 0 pressOut 0 touchStart 0 touchEnd 0 touchCancel 0
+== after one instant tap (adb shell input tap) on each box ==
+  A: pressIn 1 press 1 pressOut 1 touchStart 1 touchEnd 1 touchCancel 0
+  B: pressIn 1 press 1 pressOut 1 touchStart 1 touchEnd 1 touchCancel 0
+  C: pressIn 1 press 1 pressOut 1 touchStart 1 touchEnd 1 touchCancel 0
+  D: pressIn 1 press 1 pressOut 1 touchStart 1 touchEnd 1 touchCancel 0
+  E: pressIn 1 press 1 pressOut 1 touchStart 1 touchEnd 1 touchCancel 0
+  F: pressIn 0 press 0 pressOut 0 touchStart 1 touchEnd 1 touchCancel 0
+  G: pressIn 0 press 0 pressOut 0 touchStart 1 touchEnd 1 touchCancel 0
+== after one 100 ms press (input swipe x y x y 100) on each box ==
+  A: pressIn 2 press 2 pressOut 2 touchStart 2 touchEnd 2 touchCancel 0
+  B: pressIn 2 press 2 pressOut 2 touchStart 2 touchEnd 2 touchCancel 0
+  C: pressIn 2 press 2 pressOut 2 touchStart 2 touchEnd 2 touchCancel 0
+  D: pressIn 2 press 2 pressOut 2 touchStart 2 touchEnd 2 touchCancel 0
+  E: pressIn 2 press 2 pressOut 2 touchStart 2 touchEnd 2 touchCancel 0
+  F: pressIn 0 press 0 pressOut 0 touchStart 2 touchEnd 2 touchCancel 0
+  G: pressIn 0 press 0 pressOut 0 touchStart 2 touchEnd 2 touchCancel 0
+== after one 400 ms press on each box ==
+  A: pressIn 3 press 3 pressOut 3 touchStart 3 touchEnd 3 touchCancel 0
+  B: pressIn 3 press 3 pressOut 3 touchStart 3 touchEnd 3 touchCancel 0
+  C: pressIn 3 press 3 pressOut 3 touchStart 3 touchEnd 3 touchCancel 0
+  D: pressIn 3 press 3 pressOut 3 touchStart 3 touchEnd 3 touchCancel 0
+  E: pressIn 3 press 3 pressOut 3 touchStart 3 touchEnd 3 touchCancel 0
+  F: pressIn 0 press 0 pressOut 0 touchStart 3 touchEnd 3 touchCancel 0
+  G: pressIn 0 press 0 pressOut 0 touchStart 3 touchEnd 3 touchCancel 0
+== after one 150 ms press that moves 3 px on each box ==
+  A: pressIn 4 press 4 pressOut 4 touchStart 4 touchEnd 4 touchCancel 0
+  B: pressIn 4 press 4 pressOut 4 touchStart 4 touchEnd 4 touchCancel 0
+  C: pressIn 4 press 4 pressOut 4 touchStart 4 touchEnd 4 touchCancel 0
+  D: pressIn 4 press 4 pressOut 4 touchStart 4 touchEnd 4 touchCancel 0
+  E: pressIn 4 press 4 pressOut 4 touchStart 4 touchEnd 4 touchCancel 0
+  F: pressIn 0 press 0 pressOut 0 touchStart 4 touchEnd 4 touchCancel 0
+  G: pressIn 0 press 0 pressOut 0 touchStart 4 touchEnd 4 touchCancel 0
