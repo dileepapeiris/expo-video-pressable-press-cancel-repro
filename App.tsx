@@ -45,10 +45,14 @@ function usePlayingVideo() {
 }
 
 export default function App() {
+  const playerA = usePlayingVideo();
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <StatusBar style="dark" />
       <Text style={styles.title}>Pressable around a VideoView</Text>
+      <Case id="A" title="VideoView, nativeControls={false}">
+        <VideoView style={styles.fill} player={playerA} nativeControls={false} />
+      </Case>
     </ScrollView>
   );
 }
@@ -59,5 +63,6 @@ const styles = StyleSheet.create({
   caseBlock: { gap: 2 },
   caseTitle: { color: '#111', fontSize: 13, fontWeight: '600' },
   target: { width: 240, height: 84, borderWidth: 2, borderColor: '#f59e0b', borderStyle: 'dashed' },
+  fill: { flex: 1 },
   counts: { color: '#b45309', fontFamily: 'monospace', fontSize: 11, lineHeight: 15 },
 });
