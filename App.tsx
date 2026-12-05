@@ -59,6 +59,7 @@ export default function App() {
   const playerA = usePlayingVideo();
   const playerB = usePlayingVideo();
   const playerC = usePlayingVideo();
+  const playerE = usePlayingVideo();
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <StatusBar style="dark" />
@@ -74,6 +75,9 @@ export default function App() {
       </Case>
       <Case id="D" title="plain View (control)">
         <View style={[styles.fill, styles.plain]} />
+      </Case>
+      <Case id="E" title='VideoView, nativeControls={false}, Pressable pointerEvents="box-only"' boxOnly>
+        <VideoView style={styles.fill} player={playerE} nativeControls={false} />
       </Case>
     </ScrollView>
   );
