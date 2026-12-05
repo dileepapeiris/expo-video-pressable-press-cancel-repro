@@ -37,3 +37,8 @@ say "== after one instant tap (adb shell input tap) on each box =="; counters
 press_all 0 100; shot 03-after-100ms-presses
 say "== after one 100 ms press (input swipe x y x y 100) on each box =="; counters
 
+press_all 0 400; shot 04-after-400ms-presses
+say "== after one 400 ms press on each box =="; counters
+
+press_all 3 150; shot 05-after-3px-moves
+say "== after one 150 ms press that moves 3 px on each box =="; counters
