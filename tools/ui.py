@@ -1,5 +1,5 @@
 """Reads the emulator's view tree with uiautomator. `center <label>` prints the tap point of the node
-whose content-desc is <label>; `counters` prints the counter line of every case."""
+whose content-desc is <label>; `centers` prints the tap point of every `target X` node; `counters` prints the counter line of every case."""
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
@@ -26,8 +26,13 @@ if cmd == 'center':
             break
     else:
         sys.exit(f'no node labelled {arg!r}')
+elif cmd == 'centers':
+    for node in root.iter('node'):
+        desc = node.get('content-desc') or ''
+        if desc.startswith('target '):
+            print(desc[7:], *bounds(node))
 elif cmd == 'counters':
     for node in root.iter('node'):
         desc = node.get('content-desc') or ''
-        if len(desc) > 2 and desc[1:3] == ': ' and desc[0] in 'ABCDE':
+        if len(desc) > 2 and desc[1:3] == ': ' and desc[0] in 'ABCDEFG':
             print('  ' + desc)
