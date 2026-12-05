@@ -10,3 +10,19 @@ def tree():
     xml = subprocess.run(['adb', 'exec-out', 'cat', '/sdcard/ui.xml'], check=True, capture_output=True).stdout
     return ET.fromstring(xml)
 
+
+def bounds(node):
+    b = node.get('bounds')
+    x1, y1, x2, y2 = [int(v) for v in b.replace('][', ',').strip('[]').split(',')]
+    return (x1 + x2) // 2, (y1 + y2) // 2
+
+
+cmd, arg = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
+root = tree()
+if cmd == 'center':
+    for node in root.iter('node'):
+        if node.get('content-desc') == arg:
+            print(*bounds(node))
+            break
+    else:
+        sys.exit(f'no node labelled {arg!r}')
