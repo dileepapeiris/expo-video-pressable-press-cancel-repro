@@ -8,6 +8,7 @@ const zero: Counts = { pressIn: 0, press: 0, pressOut: 0, touchStart: 0, touchEn
 function Case({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   const [counts, setCounts] = useState<Counts>(zero);
   const bump = (key: keyof Counts) => () => setCounts(c => ({ ...c, [key]: c[key] + 1 }));
+  const summary = `${id}: pressIn ${counts.pressIn} press ${counts.press} pressOut ${counts.pressOut} touchStart ${counts.touchStart} touchEnd ${counts.touchEnd} touchCancel ${counts.touchCancel}`;
   return (
     <View style={styles.caseBlock}>
       <Text style={styles.caseTitle}>
@@ -24,7 +25,7 @@ function Case({ id, title, children }: { id: string; title: string; children: Re
         onTouchCancel={bump('touchCancel')}>
         {children}
       </Pressable>
-      <Text style={styles.counts}>
+      <Text accessibilityLabel={summary} style={styles.counts}>
         pressIn {counts.pressIn} · press {counts.press} · pressOut {counts.pressOut}
         {'\n'}touchStart {counts.touchStart} · touchEnd {counts.touchEnd} · touchCancel {counts.touchCancel}
       </Text>
