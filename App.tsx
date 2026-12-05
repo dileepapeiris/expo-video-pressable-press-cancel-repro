@@ -47,6 +47,42 @@ function Case({
   );
 }
 
+function VideoCase({
+  id,
+  title,
+  nativeControls,
+}: {
+  id: string;
+  title: string;
+  nativeControls: boolean;
+}) {
+  const [counts, setCounts] = useState<Counts>(zero);
+  const bump = (key: keyof Counts) => () =>
+    setCounts((c) => ({ ...c, [key]: c[key] + 1 }));
+  const player = usePlayingVideo();
+  const summary = `${id}: pressIn ${counts.pressIn} press ${counts.press} pressOut ${counts.pressOut} touchStart ${counts.touchStart} touchEnd ${counts.touchEnd} touchCancel ${counts.touchCancel}`;
+  return (
+    <View style={styles.caseBlock}>
+      <Text style={styles.caseTitle}>
+        {id}. {title}
+      </Text>
+      <VideoView
+        accessibilityLabel={`target ${id}`}
+        style={styles.target}
+        player={player}
+        nativeControls={nativeControls}
+        onTouchStart={bump("touchStart")}
+        onTouchEnd={bump("touchEnd")}
+        onTouchCancel={bump("touchCancel")}
+      />
+      <Text accessibilityLabel={summary} style={styles.counts}>
+        touchStart {counts.touchStart} · touchEnd {counts.touchEnd} ·
+        touchCancel {counts.touchCancel} (no Pressable)
+      </Text>
+    </View>
+  );
+}
+
 function usePlayingVideo() {
   return useVideoPlayer(SOURCE, p => {
     p.loop = true;
