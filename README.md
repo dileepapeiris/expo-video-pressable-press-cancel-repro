@@ -112,7 +112,7 @@ Before (left) and after (right), the four press rounds:
 
 ## Workaround
 
-`pointerEvents="box-only"` on the `Pressable` (case E): the `Pressable` then takes the touch itself and never hands it to the `VideoView`, and `onPress` fires on every press. Two things that do not help: `pointerEvents="none"` on the `VideoView` (case C), and a transparent `View` with `StyleSheet.absoluteFill` laid over the `VideoView` inside the `Pressable`, which was cancelled the same way as A in an earlier run (the touch falls through to the native view).
+Until the fix ships, `pointerEvents="box-only"` on the `Pressable` (case E): the `Pressable` then takes the touch itself and never hands it to the `VideoView`, and `onPress` fires on every press. Two things that do not help: `pointerEvents="none"` on the `VideoView` (case C), and a transparent `View` with `StyleSheet.absoluteFill` laid over the `VideoView` inside the `Pressable`, which was cancelled the same way as A in an earlier run (the touch falls through to the native view).
 
 ## Notes
 
