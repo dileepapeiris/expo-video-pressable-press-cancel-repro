@@ -8,7 +8,17 @@ const SOURCE = 'https://storage.googleapis.com/exoplayer-test-media-0/BigBuckBun
 type Counts = Record<'pressIn' | 'press' | 'pressOut' | 'touchStart' | 'touchEnd' | 'touchCancel', number>;
 const zero: Counts = { pressIn: 0, press: 0, pressOut: 0, touchStart: 0, touchEnd: 0, touchCancel: 0 };
 
-function Case({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Case({
+  id,
+  title,
+  boxOnly,
+  children,
+}: {
+  id: string;
+  title: string;
+  boxOnly?: boolean;
+  children: ReactNode;
+}) {
   const [counts, setCounts] = useState<Counts>(zero);
   const bump = (key: keyof Counts) => () => setCounts(c => ({ ...c, [key]: c[key] + 1 }));
   const summary = `${id}: pressIn ${counts.pressIn} press ${counts.press} pressOut ${counts.pressOut} touchStart ${counts.touchStart} touchEnd ${counts.touchEnd} touchCancel ${counts.touchCancel}`;
@@ -19,6 +29,7 @@ function Case({ id, title, children }: { id: string; title: string; children: Re
       </Text>
       <Pressable
         accessibilityLabel={`target ${id}`}
+        pointerEvents={boxOnly ? 'box-only' : 'auto'}
         style={styles.target}
         onPressIn={bump('pressIn')}
         onPress={bump('press')}
