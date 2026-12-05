@@ -1,0 +1,34 @@
+expo/expo#54940 - counters of each Pressable after one press of each kind on each box, 12/05/26
+Android 17 emulator, expo-video 58.0.14. Each round adds one press per box; the numbers are cumulative.
+
+Cases: A VideoView nativeControls={false}; B VideoView nativeControls={true};
+       C VideoView nativeControls={false} pointerEvents="none"; D plain View (control);
+       E VideoView nativeControls={false} inside a Pressable with pointerEvents="box-only"
+
+Round                                         Case  pressIn  press  pressOut  touchStart  touchEnd  touchCancel
+instant tap (adb shell input tap)             A     1        1      1         1           1         0
+                                              B     1        1      1         1           1         0
+                                              C     1        1      1         1           1         0
+                                              D     1        1      1         1           1         0
+                                              E     1        1      1         1           1         0
++ 100 ms press (input swipe x y x y 100)      A     2        1      2         2           1         1   <- no press, touchCancel
+                                              B     2        1      2         2           1         1   <- no press, touchCancel
+                                              C     2        1      2         2           1         1   <- no press, touchCancel
+                                              D     2        2      2         2           2         0
+                                              E     2        2      2         2           2         0   <- box-only works
++ 400 ms press                                A     3        1      3         3           1         2
+                                              B     3        1      3         3           1         2
+                                              C     3        1      3         3           1         2
+                                              D     3        3      3         3           3         0
+                                              E     3        3      3         3           3         0
++ 150 ms press moving 3 px                    A     4        1      4         4           1         3
+                                              B     4        1      4         4           1         3
+                                              C     4        1      4         4           1         3
+                                              D     4        4      4         4           4         0
+                                              E     4        4      4         4           4         0
+
+Reading: only the instant tap, whose DOWN and UP arrive together, gives onPress on a Pressable around a VideoView.
+Every press that lasts long enough to carry a MOVE event ends in onTouchCancel instead, with the native controls on
+or off and with pointerEvents="none" on the VideoView. The plain View gets onPress every time, and so does the
+VideoView box once the Pressable has pointerEvents="box-only". An earlier run with a transparent View laid over the
+VideoView (StyleSheet.absoluteFill, inside the Pressable) was cancelled the same way as A.
