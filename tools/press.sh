@@ -23,3 +23,11 @@ press_all() {
   done
 }
 
+say "device: $(adb shell getprop ro.product.model | tr -d '\r'), Android $(adb shell getprop ro.build.version.release | tr -d '\r') (API $(adb shell getprop ro.build.version.sdk | tr -d '\r'))"
+say "expo-video $(node -p "require('./node_modules/expo-video/package.json').version"), expo $(node -p "require('./node_modules/expo/package.json').version"), react-native $(node -p "require('./node_modules/react-native/package.json').version")"
+adb shell am force-stop $PKG
+adb shell am start -n $PKG/.MainActivity > /dev/null
+for _ in $(seq 1 40); do ui center 'target E' > /dev/null 2>&1 && break; sleep 1; done
+sleep 3
+shot 01-launch; say "== at launch =="; counters
+
