@@ -31,3 +31,6 @@ for _ in $(seq 1 40); do ui center 'target E' > /dev/null 2>&1 && break; sleep 1
 sleep 3
 shot 01-launch; say "== at launch =="; counters
 
+press_all 0 tap; shot 02-after-instant-taps
+say "== after one instant tap (adb shell input tap) on each box =="; counters
+
