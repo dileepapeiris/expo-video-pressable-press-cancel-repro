@@ -61,6 +61,9 @@ export default function App() {
       <Case id="C" title='VideoView, nativeControls={false}, pointerEvents="none"'>
         <VideoView style={styles.fill} player={playerC} nativeControls={false} pointerEvents="none" />
       </Case>
+      <Case id="D" title="plain View (control)">
+        <View style={[styles.fill, styles.plain]} />
+      </Case>
     </ScrollView>
   );
 }
@@ -72,5 +75,6 @@ const styles = StyleSheet.create({
   caseTitle: { color: '#111', fontSize: 13, fontWeight: '600' },
   target: { width: 240, height: 84, borderWidth: 2, borderColor: '#f59e0b', borderStyle: 'dashed' },
   fill: { flex: 1 },
+  plain: { backgroundColor: '#4a90d9' },
   counts: { color: '#b45309', fontFamily: 'monospace', fontSize: 11, lineHeight: 15 },
 });
