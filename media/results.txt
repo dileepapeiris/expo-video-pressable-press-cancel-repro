@@ -32,3 +32,18 @@ Every press that lasts long enough to carry a MOVE event ends in onTouchCancel i
 or off and with pointerEvents="none" on the VideoView. The plain View gets onPress every time, and so does the
 VideoView box once the Pressable has pointerEvents="box-only". An earlier run with a transparent View laid over the
 VideoView (StyleSheet.absoluteFill, inside the Pressable) was cancelled the same way as A.
+
+Before and after the fix (expo/expo#54989), 12/05/26, expo-video 58.0.14 built from source, same four rounds
+Cases F and G are VideoViews with their own onTouch counters and no Pressable (F controls off, G controls on).
+
+                          press after all four rounds        touchCancel after all four rounds
+Case                      before      after                  before      after
+A controls off            1           4                      3           0
+B controls on             1           4                      3           0
+C pointerEvents none      1           4                      3           0
+D plain View              4           4                      0           0
+E box-only Pressable      4           4                      0           0
+F own handlers, off       touchStart 4, touchEnd 4           0           0   (touchStart 4, touchEnd 4 after)
+G own handlers, on        touchStart 4, touchEnd 4           0           0   (touchStart 4, touchEnd 4 after)
+
+Full counters: media/before/log.txt and media/after/log.txt.
