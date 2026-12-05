@@ -86,6 +86,30 @@ Instant taps, 100 ms presses, 400 ms presses, then presses that move 3 px, each 
 
 The re-dispatched stream breaks a `Pressable` in two ways. When the `Pressable` becomes the JS responder, React Native's `JSResponderHandler` makes it intercept the next event that is not an `UP`; Android then delivers `ACTION_CANCEL` to the `VideoView`, which forwards it to JavaScript as `touchCancel`, and the press is terminated. And the `MotionEvent` a child receives is in the child's own coordinates, so the `pageX`/`pageY` sent to JavaScript are relative to the `VideoView`; on the first `MOVE`, `Pressability` sees the touch outside the responder's region and leaves the press. An instant tap has no `MOVE`, so neither happens. `pointerEvents="none"` on the `VideoView` changes nothing because Expo views do not apply it natively.
 
+## Fix
+
+[expo/expo#54989](https://github.com/expo/expo/pull/54989) makes `VideoView` implement `ReactPointerEventsView` with `PointerEvents.BOX_ONLY`, so `TouchTargetHelper` stops at the `VideoView` and React Native's root delivers the normal touch stream to it, and removes the manual re-dispatch. Both runs below use the same app, with expo-video 58.0.14 built from source before and after the patch ([media/before/log.txt](media/before/log.txt), [media/after/log.txt](media/after/log.txt)).
+
+| Case | Before | After |
+| --- | --- | --- |
+| A `Pressable` > `VideoView`, controls off | press only from the instant tap, **touchCancel** on the other three | press ✅ on all four |
+| B `Pressable` > `VideoView`, controls on | press only from the instant tap, **touchCancel** on the other three | press ✅ on all four |
+| C `Pressable` > `VideoView`, `pointerEvents="none"` | press only from the instant tap, **touchCancel** on the other three | press ✅ on all four |
+| D `Pressable` > plain `View` | press ✅ on all four | press ✅ on all four |
+| E box-only `Pressable` > `VideoView` | press ✅ on all four | press ✅ on all four |
+| F `VideoView` with its own touch handlers, controls off | touchStart and touchEnd on all four | touchStart and touchEnd on all four |
+| G the same with controls on | touchStart and touchEnd on all four | touchStart and touchEnd on all four |
+
+F and G show that the fix keeps the touch events of expo/expo#34630 working, and a tap on B or G still shows the native controls.
+
+After the 100 ms presses, before (left) and after (right):
+
+![After the 100 ms presses: before, the VideoView boxes count a touchCancel and no press; after, every box counts a press](media/before-vs-after-100ms-presses.png)
+
+Before (left) and after (right), the four press rounds:
+
+<img src="media/before.gif" width="260" alt="Stock expo-video: the VideoView boxes count touchCancel" /> <img src="media/after.gif" width="260" alt="With the fix: every box counts a press" />
+
 ## Workaround
 
 `pointerEvents="box-only"` on the `Pressable` (case E): the `Pressable` then takes the touch itself and never hands it to the `VideoView`, and `onPress` fires on every press. Two things that do not help: `pointerEvents="none"` on the `VideoView` (case C), and a transparent `View` with `StyleSheet.absoluteFill` laid over the `VideoView` inside the `Pressable`, which was cancelled the same way as A in an earlier run (the touch falls through to the native view).
